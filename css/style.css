@@ -1,0 +1,133 @@
+:root {
+    --bg: #0f1115;
+    --panel: #1a1d24;
+    --panel-2: #21252e;
+    --border: #2c313c;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --accent: #5b9dff;
+    --accent-2: #3b7de0;
+    --danger: #ff6b6b;
+    --code: #ffd479;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.app-header {
+    padding: 24px 32px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    max-width: 60ch;
+}
+
+.app-layout {
+    padding: 20px 32px 40px;
+    max-width: 760px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.panel-head h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent-2); border-color: var(--accent-2); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-danger { background: transparent; color: var(--danger); border-color: transparent; }
+.btn-danger:hover { background: rgba(255, 107, 107, 0.12); }
+.btn-sm { padding: 2px 9px; font-size: 1.1rem; line-height: 1; }
+
+/* Equation list */
+.equation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.equation-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+}
+
+.equation-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.equation-label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+/* MathQuill field */
+.math-field {
+    display: block;
+    background: #fff;
+    color: #111;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-height: 44px;
+    font-size: 1.25rem;
+}
+
+.mq-editable-field.mq-focused {
+    box-shadow: 0 0 0 2px var(--accent);
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Math-Parser</title>
+
+        <link rel="stylesheet" href="css/style.css">
+
+        <!-- jQuery (dipendenza di MathQuill) -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+        <!-- MathQuill: editor matematico visuale che genera LaTeX -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
+    </head>
+
+    <body>
+        <header class="app-header">
+            <h1>Math-Parser</h1>
+            <p class="subtitle">
+                Scrivi una o più equazioni con l'editor visuale.
+            </p>
+        </header>
+
+        <main class="app-layout">
+            <section class="panel" id="editors-panel">
+                <div class="panel-head">
+                    <h2>Equazioni</h2>
+                    <button type="button" id="add-equation" class="btn btn-primary">
+                        + Aggiungi equazione
+                    </button>
+                </div>
+                <!-- Gli EquationEditor vengono iniettati qui -->
+                <div id="equation-list" class="equation-list"></div>
+            </section>
+        </main>
+
+        <!-- Template per un singolo editor di equazione -->
+        <template id="equation-editor-template">
+            <article class="equation-card" data-equation-card>
+                <div class="equation-card-head">
+                    <span class="equation-label" data-equation-label>eq</span>
+                    <button type="button" class="btn btn-danger btn-sm" data-remove>×</button>
+                </div>
+
+                <span class="math-field" data-math-field></span>
+            </article>
+        </template>
+
+        <script type="module" src="js/main.js"></script>
+    </body>
+</html>
